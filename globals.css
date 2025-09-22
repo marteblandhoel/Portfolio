@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-size: 18px;
+  --font-serif: 'Crimson Text', serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  /* Minimal color palette in HSL */
+  --background: 0 0% 99%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 99%;
+  --card-foreground: 0 0% 10%;
+  --popover: 0 0% 99%;
+  --popover-foreground: 0 0% 10%;
+  --primary: 143 35% 26%;
+  --primary-foreground: 0 0% 99%;
+  --secondary: 0 0% 97%;
+  --secondary-foreground: 0 0% 10%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 0 0% 94%;
+  --accent-foreground: 0 0% 10%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 99%;
+  --border: 0 0% 90%;
+  --input: 0 0% 98%;
+  --ring: 143 35% 26%;
+  
+  /* Direct RGB color values for reliable display */
+  --primary-color: rgb(61, 90, 43);
+  --primary-hover: rgb(54, 79, 38);
+  --primary-light: rgb(70, 103, 50);
+  
+  /* Typography weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  
+  --radius: 0.25rem;
+}
+
+.dark {
+  --background: 143 24% 11%;
+  --foreground: 46 20% 92%;
+  --card: 143 24% 13%;
+  --card-foreground: 46 20% 92%;
+  --popover: 143 24% 13%;
+  --popover-foreground: 46 20% 92%;
+  --primary: 143 26% 58%;
+  --primary-foreground: 143 24% 11%;
+  --secondary: 143 18% 20%;
+  --secondary-foreground: 46 20% 92%;
+  --muted: 143 18% 20%;
+  --muted-foreground: 143 8% 62%;
+  --accent: 143 16% 25%;
+  --accent-foreground: 46 20% 92%;
+  --destructive: 17 55% 59%;
+  --destructive-foreground: 143 24% 11%;
+  --border: 143 26% 58% / 20%;
+  --input: 143 18% 20%;
+  --ring: 143 26% 58%;
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
+
+/**
+ * Typography-heavy vintage-modern system
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    h4 {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+    }
+
+    h5 {
+      font-family: var(--font-sans);
+      font-size: 1.125rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+    }
+
+    p {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+    }
+
+    .lead {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    label {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+    }
+
+    button {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      letter-spacing: 0.025em;
+    }
+
+    input, textarea {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    .small {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Ensure green colors are visible with RGB values */
+@layer components {
+  .text-primary {
+    color: rgb(61, 90, 43) !important;
+  }
+  
+  .bg-primary {
+    background-color: rgb(61, 90, 43) !important;
+  }
+  
+  .border-primary {
+    border-color: rgb(61, 90, 43) !important;
+  }
+  
+  .hover\:bg-primary\/90:hover {
+    background-color: rgb(54, 79, 38) !important;
+  }
+  
+  .hover\:text-primary\/70:hover {
+    color: rgb(70, 103, 50) !important;
+  }
+  
+  /* Logo green styling */
+  .logo-green {
+    color: rgb(61, 90, 43);
+    font-family: var(--font-serif);
+  }
+  
+  /* Button green styling */
+  .btn-primary {
+    background-color: rgb(61, 90, 43);
+    color: white;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary:hover {
+    background-color: rgb(54, 79, 38);
+  }
+  
+  /* Icon green styling */
+  .icon-primary {
+    color: rgb(61, 90, 43);
+  }
+  
+  /* Link green styling */
+  .link-primary {
+    color: rgb(61, 90, 43);
+    transition: color 0.2s ease;
+  }
+  
+  .link-primary:hover {
+    color: rgb(70, 103, 50);
+  }
+}
